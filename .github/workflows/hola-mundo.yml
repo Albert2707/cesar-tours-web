@@ -1,0 +1,30 @@
+name: Hola Mundo
+
+on:
+    push:
+        branches: [ main ]
+    workflow_dispatch:
+
+permissions:
+    contents: read
+
+jobs:
+    saludar:
+        runs-on: ubuntu-latest
+        steps:
+            - name: Saludar
+              run: echo "Hola estamos aqui en el modulo de seguridad de aplicaciones"
+
+            - name: Mostrar informacion del entorn
+              run: |
+                  echo "Nombre del repositorio: ${{ github.repository }}"
+                  echo "Nombre del workflow: ${{ github.workflow }}"
+                  echo "Evento que disparó el workflow: ${{ github.event_name }}"
+                  echo "SHA del commit: ${{ github.sha }}"
+                  echo "Actor que disparó el workflow: ${{ github.actor }}"
+
+            - name: Clone del repositorio
+              uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+
+            - name: Listar archivos del repositorio
+              run: ls -la
